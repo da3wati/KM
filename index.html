@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,9 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6f1832">
 <title>كنزة ومحسن | دعوة زفاف</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --wine:#741b37;
@@ -17,9 +20,18 @@
   --gold:#d7ad72;
   --gold-light:#f4dfb9;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
   font-family:'Amiri',serif;
   background:#160d10;
   color:#fff4ed;
@@ -27,117 +39,394 @@ body{
 }
 
 /* واجهة الظرف */
-#coverScreen{
-  position:fixed;inset:0;z-index:100;
-  width:100%;height:100vh;height:100dvh;
-  display:flex;align-items:center;justify-content:center;
-  background:#ead4d0;overflow:hidden;
+#coverScreen {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#ead4d0;
+  overflow:hidden;
   transition:opacity 1s ease,visibility 1s ease;
 }
-.envelope{
-  position:absolute;inset:0;width:100%;height:100%;
-  border:0;padding:0;background:transparent;cursor:pointer;
+
+.envelope {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
   transition:transform 1.2s ease,opacity 1s ease;
 }
-.envelope img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
-.envelope::after{
+
+.envelope img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+
+.envelope::after {
   content:"افتحوا دعوتنا";
-  position:absolute;bottom:8%;left:0;width:100%;text-align:center;
-  color:#741b37;font-family:'Cairo',sans-serif;font-size:14px;
-  letter-spacing:2px;text-shadow:0 1px 8px #fff9;
+  position:absolute;
+  bottom:8%;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#741b37;
+  font-family:'Cairo',sans-serif;
+  font-size:14px;
+  letter-spacing:2px;
+  text-shadow:0 1px 8px #fff9;
   animation:pulse 2s infinite;
 }
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-#coverScreen.opening .envelope{transform:scale(1.12) rotateX(10deg);opacity:0}
-#coverScreen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+@keyframes pulse {
+  0%,100% {opacity:.5}
+  50% {opacity:1}
+}
+
+#coverScreen.opening .envelope {
+  transform:scale(1.12) rotateX(10deg);
+  opacity:0;
+}
+
+#coverScreen.hidden {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
 
 /* الدعوة */
-#invitation{display:none;position:relative;min-height:100vh;color:white;overflow:hidden}
-#invitation.visible{display:block;animation:reveal 1.8s ease forwards}
-@keyframes reveal{from{opacity:0}to{opacity:1}}
-#backgroundVideo{
-  position:fixed;inset:0;width:100%;height:100%;
-  object-fit:cover;z-index:0;
+#invitation {
+  display:none;
+  position:relative;
+  min-height:100vh;
+  color:white;
+  overflow:hidden;
 }
-.video-overlay{
-  position:fixed;inset:0;z-index:1;
-  background:linear-gradient(to bottom,rgba(35,10,20,.68),rgba(50,12,27,.75),rgba(20,8,13,.83));
+
+#invitation.visible {
+  display:block;
+  animation:reveal 1.8s ease forwards;
 }
-.invitation-content{
-  position:relative;z-index:2;width:100%;max-width:620px;
-  margin:auto;padding:45px 22px 60px;text-align:center;
+
+@keyframes reveal {
+  from {opacity:0}
+  to {opacity:1}
 }
-.quran-verse{
-  color:var(--gold-light);font-size:clamp(24px,6vw,34px);
-  line-height:2;direction:rtl;margin:0 auto 18px;
+
+#backgroundVideo {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+.video-overlay {
+  position:fixed;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(35,10,20,.68),
+    rgba(50,12,27,.75),
+    rgba(20,8,13,.83)
+  );
+}
+
+.invitation-content {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:620px;
+  margin:auto;
+  padding:45px 22px 60px;
+  text-align:center;
+}
+
+.quran-verse {
+  color:var(--gold-light);
+  font-size:clamp(24px,6vw,34px);
+  line-height:2;
+  direction:rtl;
+  margin:0 auto 18px;
   text-shadow:0 2px 12px #000b;
 }
-.quran-reference{font-family:'Cairo',sans-serif;font-size:12px;color:#f0cf9b;margin-top:4px}
-.gold-line{
-  width:115px;height:1px;margin:25px auto;
+
+.quran-reference {
+  font-family:'Cairo',sans-serif;
+  font-size:12px;
+  color:#f0cf9b;
+  margin-top:4px;
+}
+
+.gold-line {
+  width:115px;
+  height:1px;
+  margin:25px auto;
   background:linear-gradient(to right,transparent,var(--gold),transparent);
 }
-.top-label{
-  color:var(--gold-light);font-family:'Cairo',sans-serif;
-  font-size:12px;letter-spacing:2px;margin:20px 0;
+
+.top-label {
+  color:var(--gold-light);
+  font-family:'Cairo',sans-serif;
+  font-size:12px;
+  letter-spacing:2px;
+  margin:20px 0;
 }
-.names-image{
-  width:95%;max-width:500px;height:auto;object-fit:contain;
-  margin:5px auto 12px;display:block;
+
+.names-image {
+  width:95%;
+  max-width:500px;
+  height:auto;
+  object-fit:contain;
+  margin:5px auto 12px;
+  display:block;
   filter:drop-shadow(0 5px 15px #0009);
 }
-.subtitle{font-size:28px;color:#f4d9d7;margin:12px 0}
-.description{font-size:23px;line-height:1.9;color:#fff0e8;margin:18px auto}
-.date-box{
-  border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
-  padding:22px 10px;margin:28px 0 22px;
+
+.subtitle {
+  font-size:28px;
+  color:#f4d9d7;
+  margin:12px 0;
 }
-.date-box .day{font-size:25px;color:var(--gold-light)}
-.date-box .date{font-size:clamp(31px,8vw,44px);font-weight:700;color:#fff1e5}
-.detail-label{
-  font-family:'Cairo',sans-serif;font-size:12px;letter-spacing:1px;
-  color:var(--gold-light);margin-bottom:10px;
+
+.description {
+  font-size:23px;
+  line-height:1.9;
+  color:#fff0e8;
+  margin:18px auto;
 }
-.countdown{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;margin:14px 0 32px;direction:rtl;
+
+.date-box {
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
+  padding:22px 10px;
+  margin:28px 0 22px;
 }
-.countdown-item{
-  border:1px solid #d7ad7299;background:#2b111c99;
-  padding:13px 4px;backdrop-filter:blur(6px);
+
+.date-box .day {
+  font-size:25px;
+  color:var(--gold-light);
 }
-.countdown-number{display:block;color:#fff0df;font:700 clamp(25px,6vw,34px)/1.2 'Cairo',sans-serif}
-.countdown-label{display:block;color:var(--gold-light);font:10px 'Cairo',sans-serif;margin-top:7px}
-.detail{margin:27px 0}
-.detail-value{font-size:27px;color:#fff0e5;line-height:1.7}
-.hall-frame{
-  width:100%;margin:34px auto;padding:7px;
-  border:1px solid var(--gold);background:#d7ad7222;
+
+.date-box .date {
+  font-size:clamp(31px,8vw,44px);
+  font-weight:700;
+  color:#fff1e5;
 }
-.hall-frame img{width:100%;display:block;max-height:480px;object-fit:cover}
-.hall-caption{margin-top:15px;font-size:23px;color:#f4ded0}
-.notice{
-  margin:38px auto 25px;border:1px solid var(--gold);
-  padding:22px 16px;color:#f7dfbd;max-width:470px;
-  background:#35111f77;line-height:2;font-size:20px;
+
+.detail-label {
+  font-family:'Cairo',sans-serif;
+  font-size:12px;
+  letter-spacing:1px;
+  color:var(--gold-light);
+  margin-bottom:10px;
 }
-.notice-title{font-family:'Cairo',sans-serif;font-size:14px;color:var(--gold-light);margin-bottom:8px}
-.footer{margin-top:35px;color:#f0d3b0;font-size:25px;line-height:1.8}
-.music-control{
-  position:fixed;z-index:20;top:17px;left:17px;width:45px;height:45px;
-  border-radius:50%;border:1px solid var(--gold);
-  background:#35111dcc;color:#f6dfba;font-size:20px;cursor:pointer;
-  display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)
+
+.countdown {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  margin:14px 0 32px;
+  direction:rtl;
 }
-.music-control.show{display:flex}
-@media(max-width:480px){
-  .invitation-content{padding:48px 18px 45px}
-  .description{font-size:20px}
-  .detail-value{font-size:23px}
-  .quran-verse{line-height:1.9}
+
+.countdown-item {
+  border:1px solid #d7ad7299;
+  background:#2b111c99;
+  padding:13px 4px;
+  backdrop-filter:blur(6px);
+}
+
+.countdown-number {
+  display:block;
+  color:#fff0df;
+  font:700 clamp(25px,6vw,34px)/1.2 'Cairo',sans-serif;
+}
+
+.countdown-label {
+  display:block;
+  color:var(--gold-light);
+  font:10px 'Cairo',sans-serif;
+  margin-top:7px;
+}
+
+.detail {
+  margin:27px 0;
+}
+
+.detail-value {
+  font-size:27px;
+  color:#fff0e5;
+  line-height:1.7;
+}
+
+.hall-frame {
+  width:100%;
+  margin:34px auto;
+  padding:7px;
+  border:1px solid var(--gold);
+  background:#d7ad7222;
+}
+
+.hall-frame img {
+  width:100%;
+  display:block;
+  max-height:480px;
+  object-fit:cover;
+}
+
+.hall-caption {
+  margin-top:15px;
+  font-size:23px;
+  color:#f4ded0;
+}
+
+.notice {
+  margin:38px auto 25px;
+  border:1px solid var(--gold);
+  padding:22px 16px;
+  color:#f7dfbd;
+  max-width:470px;
+  background:#35111f77;
+  line-height:2;
+  font-size:20px;
+}
+
+.notice-title {
+  font-family:'Cairo',sans-serif;
+  font-size:14px;
+  color:var(--gold-light);
+  margin-bottom:8px;
+}
+
+/* قسم تأكيد الحضور */
+.rsvp {
+  max-width:470px;
+  margin:30px auto;
+  padding:25px 18px;
+  border:1px solid var(--gold);
+  background:#35111f99;
+  box-shadow:0 8px 25px #0003;
+}
+
+.rsvp-title {
+  font-family:'Cairo',sans-serif;
+  font-size:19px;
+  color:var(--gold-light);
+  margin-bottom:12px;
+}
+
+.rsvp-text {
+  font-size:21px;
+  line-height:1.8;
+  color:#fff0e8;
+  margin-bottom:20px;
+}
+
+.rsvp-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:13px 22px;
+  border:1px solid #d7ad72;
+  border-radius:5px;
+  background:#168b50;
+  color:white;
+  text-decoration:none;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.rsvp-button:hover {
+  background:#116b3d;
+  transform:translateY(-2px);
+}
+
+.rsvp-number {
+  display:block;
+  margin-top:13px;
+  color:#f4d9d7;
+  font:14px 'Cairo',sans-serif;
+  direction:ltr;
+}
+
+/* الخاتمة */
+.footer {
+  margin-top:35px;
+  color:#f0d3b0;
+  font-size:25px;
+  line-height:1.8;
+}
+
+/* زر الموسيقى */
+.music-control {
+  position:fixed;
+  z-index:20;
+  top:17px;
+  left:17px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:#35111dcc;
+  color:#f6dfba;
+  font-size:20px;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(8px);
+}
+
+.music-control.show {
+  display:flex;
+}
+
+@media(max-width:480px) {
+  .invitation-content {
+    padding:48px 18px 45px;
+  }
+
+  .description {
+    font-size:20px;
+  }
+
+  .detail-value {
+    font-size:23px;
+  }
+
+  .quran-verse {
+    line-height:1.9;
+  }
+
+  .rsvp-text {
+    font-size:19px;
+  }
+
+  .rsvp-button {
+    font-size:14px;
+    padding:12px 15px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <!-- صورة الغلاف: cover.jpg -->
@@ -147,51 +436,80 @@ body{
   </button>
 </div>
 
+<!-- الموسيقى -->
 <audio id="weddingMusic" src="music.mp3" loop preload="auto"></audio>
+
 <button class="music-control" id="musicButton" aria-label="تشغيل أو إيقاف الموسيقى">♪</button>
 
 <main id="invitation">
+
   <!-- فيديو الخلفية: background.mp4 -->
   <video id="backgroundVideo" autoplay muted loop playsinline preload="auto">
     <source src="background.mp4" type="video/mp4">
   </video>
+
   <div class="video-overlay"></div>
 
   <section class="invitation-content">
+
+    <!-- الآية القرآنية -->
     <div class="quran-verse">
       وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
       <div class="quran-reference">سورة الروم · الآية 21</div>
     </div>
 
     <div class="gold-line"></div>
+
     <div class="top-label">بِكُلِّ حُبٍّ وَسُرُور</div>
+
     <div class="gold-line"></div>
 
-    <!-- صورة الاسمين بالعربية: names.png -->
+    <!-- صورة الاسمين: names.png -->
     <img src="names.png" alt="كنزة ومحسن" class="names-image">
 
     <div class="subtitle">دعوة لحضور حفل زفاف</div>
+
     <p class="description">
       تتشرف عائلتانا بدعوتكم لمشاركتنا فرحة زفافنا،
       ويسعدنا أن نتقاسم معكم هذه اللحظات الجميلة.
     </p>
 
+    <!-- تاريخ الزفاف -->
     <div class="date-box">
       <div class="day">يوم الأحد</div>
       <div class="date">04 أفريل 2027</div>
     </div>
 
-    <!-- العداد أسفل التاريخ -->
+    <!-- العداد -->
     <div class="detail-label">الوقت المتبقي على فرحتنا</div>
+
     <div class="countdown" id="countdown">
-      <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">يوم</span></div>
-      <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">ساعة</span></div>
-      <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">دقيقة</span></div>
-      <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">ثانية</span></div>
+
+      <div class="countdown-item">
+        <span class="countdown-number" id="days">00</span>
+        <span class="countdown-label">يوم</span>
+      </div>
+
+      <div class="countdown-item">
+        <span class="countdown-number" id="hours">00</span>
+        <span class="countdown-label">ساعة</span>
+      </div>
+
+      <div class="countdown-item">
+        <span class="countdown-number" id="minutes">00</span>
+        <span class="countdown-label">دقيقة</span>
+      </div>
+
+      <div class="countdown-item">
+        <span class="countdown-number" id="seconds">00</span>
+        <span class="countdown-label">ثانية</span>
+      </div>
+
     </div>
 
     <div class="gold-line"></div>
 
+    <!-- موعد الاستقبال -->
     <div class="detail">
       <div class="detail-label">موعد استقبالكم</div>
       <div class="detail-value">الساعة الثالثة مساءً (15:00)</div>
@@ -199,6 +517,7 @@ body{
 
     <div class="gold-line"></div>
 
+    <!-- مكان الحفل -->
     <div class="detail">
       <div class="detail-label">مكان الحفل</div>
       <div class="detail-value">قاعة الفخامة للأفراح والمناسبات</div>
@@ -208,53 +527,101 @@ body{
     <div class="hall-frame">
       <img src="hall.jpg" alt="قاعة الفخامة للأفراح والمناسبات">
     </div>
+
     <div class="hall-caption">يشرفنا حضوركم ومشاركتكم فرحتنا</div>
 
     <div class="gold-line"></div>
 
+    <!-- التنويه -->
     <div class="notice">
       <div class="notice-title">تنويه بكل محبة وتقدير</div>
+
       نرجو من ضيوفنا الكرام احترام خصوصية مناسبتنا بالامتناع عن التصوير،
       كما نود التنويه بأن الدعوة مخصصة للكبار فقط دون أطفال.
-      <br>شاكرين لكم حسن تفهمكم.
+
+      <br>
+      شاكرين لكم حسن تفهمكم.
     </div>
 
     <div class="gold-line"></div>
+
+    <!-- تأكيد الحضور عبر واتساب -->
+    <div class="rsvp">
+
+      <div class="rsvp-title">تأكيد الحضور</div>
+
+      <p class="rsvp-text">
+        يسعدنا تأكيد حضوركم ومشاركتكم فرحتنا،
+        يرجى الضغط على الزر أدناه للتواصل معنا عبر واتساب.
+      </p>
+
+      <a class="rsvp-button"
+         href="https://wa.me/213667882148?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D9%83%D9%86%D8%B2%D8%A9%20%D9%88%D9%85%D8%AD%D8%B3%D9%86."
+         target="_blank"
+         rel="noopener">
+
+        <span>☏</span>
+        تأكيد الحضور عبر واتساب
+
+      </a>
+
+      <span class="rsvp-number">0667882148</span>
+
+    </div>
+
+    <div class="gold-line"></div>
+
+    <!-- الخاتمة -->
     <div class="footer">
       ننتظر حضوركم بكل حب وفرح
-      <br>كنزة ومحسن
+      <br>
+      كنزة ومحسن
     </div>
+
   </section>
 </main>
 
 <script>
+
 const coverScreen = document.getElementById('coverScreen');
 const openButton = document.getElementById('openInvitation');
 const invitation = document.getElementById('invitation');
 const music = document.getElementById('weddingMusic');
 const musicButton = document.getElementById('musicButton');
 const video = document.getElementById('backgroundVideo');
+
 let opened = false;
 
+/* فتح الدعوة وتشغيل الموسيقى والفيديو */
 openButton.addEventListener('click', () => {
+
   if (opened) return;
+
   opened = true;
 
   music.volume = 0.65;
   music.play().catch(() => {});
+
   video.play().catch(() => {});
 
   coverScreen.classList.add('opening');
+
   setTimeout(() => {
+
     coverScreen.classList.add('hidden');
     invitation.classList.add('visible');
     musicButton.classList.add('show');
+
   }, 1200);
+
 });
 
+/* عداد تنازلي للزفاف */
 function updateCountdown() {
-  // 04 أفريل 2027، الساعة 15:00 بالتوقيت المحلي
+
+  // 04 أفريل 2027 الساعة 15:00
   const weddingDate = new Date(2027, 3, 4, 15, 0, 0).getTime();
+
   const distance = Math.max(0, weddingDate - Date.now());
 
   const d = Math.floor(distance / 86400000);
@@ -266,19 +633,30 @@ function updateCountdown() {
   document.getElementById('hours').textContent = String(h).padStart(2, '0');
   document.getElementById('minutes').textContent = String(m).padStart(2, '0');
   document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+
 }
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+/* التحكم بالموسيقى */
 musicButton.addEventListener('click', () => {
+
   if (music.paused) {
+
     music.play().catch(() => {});
     musicButton.textContent = '♪';
+
   } else {
+
     music.pause();
     musicButton.textContent = '♫';
+
   }
+
 });
+
 </script>
+
 </body>
 </html>
